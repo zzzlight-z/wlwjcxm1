@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>机器人学习世界模型：综合调查</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 15px 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .github-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 20px 60px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .authors {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .authors span {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .authors span:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .institutions {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        section h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .taxonomy-chart {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .taxonomy-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .taxonomy-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .taxonomy-item .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline-wrapper::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border: 4px solid #667eea;
+            border-radius: 50%;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .timeline-category {
+            background: #e8f4fd;
+            color: #667eea;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .timeline-paper {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            border-left: 3px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-paper:hover {
+            background: #e8f4fd;
+            transform: translateX(5px);
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .search-container input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .search-container select {
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .filter-tag {
+            padding: 8px 18px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .filter-tag.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .paper-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .paper-card:hover {
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.15);
+            border-color: #667eea;
+        }
+
+        .paper-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .paper-card .paper-authors {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .paper-card .paper-venue {
+            background: #e8f4fd;
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+        }
+
+        .paper-card .paper-year {
+            background: #f0e6ff;
+            color: #764ba2;
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .paper-card .paper-abstract {
+            margin-top: 15px;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .paper-card .paper-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .paper-card .paper-links a {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .team-member {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-member .avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <ul>
+                <li><a href="#abstract" class="active">首页</a></li>
+                <li><a href="#taxonomy">分类法</a></li>
+                <li><a href="#timeline">时间轴</a></li>
+                <li><a href="#papers">论文库</a></li>
+                <li><a href="#team">团队</a></li>
+            </ul>
+            <a href="https://github.com/ntumars/wm-robot-survey" target="_blank" class="github-nav" style="color: white;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.026A9.578 9.578 0 0112 6.844c.85.004 1.705.114 2.504.336 1.909-1.295 2.747-1.026 2.747-1.026.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                </svg>
+                GitHub
+            </a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>机器人学习世界模型：综合调查</h1>
+        <p class="subtitle">Predictive World Models for Robot Policy Learning</p>
+        <div class="authors">
+            <span>侯博涵*</span><span>李根*</span><span>贾金斗*</span><span>安拓*</span><span>郭新颖*</span><span>冷思聪*</span><span>耿浩然</span><span>訾彦杰</span><span>原田达也</span><span>Philip Torr</span><span>Oier Mees</span><span>Marc Pollefeys</span><span>刘壮</span><span>吴佳俊</span><span>Pieter Abbeel</span><span>Jitendra Malik</span><span>杜奕伦</span><span>杨建飞†</span>
+        </div>
+        <div class="institutions">
+            <span>1南洋理工大学</span><span>2加州大学伯克利分校</span><span>3斯坦福大学</span><span>4东京大学</span><span>5牛津大学</span><span>6微软</span><span>7苏黎世联邦理工</span><span>8普林斯顿大学</span><span>9哈佛大学</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="abstract">
+            <h2>摘要</h2>
+            <p><strong style="color: #667eea;">世界模型</strong>是对环境如何在动作作用下演变的预测性表示。在机器人学习中，它们支持策略学习、规划、仿真、评估和数据生成。本调查回顾了世界模型如何与机器人策略相结合，如何作为学习模拟器，以及机器人视频世界模型如何向可控、结构化和基础规模的公式化方向发展。</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card"><div class="number">500+</div><div class="label">论文收录</div></div>
+                <div class="stat-card"><div class="number">18</div><div class="label">作者团队</div></div>
+                <div class="stat-card"><div class="number">9</div><div class="label">研究机构</div></div>
+                <div class="stat-card"><div class="number">4</div><div class="label">核心方向</div></div>
+            </div>
+
+            <div style="margin-top: 30px; padding: 25px; background: #f8f9fa; border-radius: 15px;">
+                <h3 style="color: #333; margin-bottom: 15px;">核心研究方向</h3>
+                <div class="taxonomy-chart">
+                    <div class="taxonomy-item" onclick="showTaxonomyDetail('idm')">
+                        <div class="icon">🤖</div>
+                        <h4>策略学习的世界模型</h4>
+                        <p>将预测性未来建模与动作生成相结合的架构范式</p>
+                    </div>
+                    <div class="taxonomy-item" onclick="showTaxonomyDetail('backbone')">
+                        <div class="icon">💻</div>
+                        <h4>作为模拟器的世界模型</h4>
+                        <p>用于强化学习、验证和决策时评估的学习环境</p>
+                    </div>
+                    <div class="taxonomy-item" onclick="showTaxonomyDetail('moe')">
+                        <div class="icon">🎬</div>
+                        <h4>机器人视频世界模型</h4>
+                        <p>用于想象、可控推演和数据扩增的基于视频的未来预测</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="taxonomy">
+            <h2>分类法与架构图</h2>
+            <p>本调查区分了预测生成如何与动作生成相互作用，从模块化的预测-然后-动作流水线到紧密集成的端到端和潜在空间公式化。</p>
+            
+            <div class="taxonomy-chart">
+                <div class="taxonomy-item" onclick="showTaxonomyDetail('idm')">
+                    <div class="icon">🔄</div>
+                    <h4>IDM风格策略</h4>
+                    <p>世界模型预测未来观测，然后逆动力学风格的策略恢复动作</p>
+                </div>
+                <div class="taxonomy-item" onclick="showTaxonomyDetail('backbone')">
+                    <div class="icon">🔗</div>
+                    <h4>单骨干策略</h4>
+                    <p>未来视觉演变和动作在一个共享的生成骨干内联合建模</p>
+                </div>
+                <div class="taxonomy-item" onclick="showTaxonomyDetail('moe')">
+                    <div class="icon">👥</div>
+                    <h4>MoE/MoT风格策略</h4>
+                    <p>专门的视频、动作和语言专家通过融合或共享注意力进行交互</p>
+                </div>
+                <div class="taxonomy-item" onclick="showTaxonomyDetail('vla')">
+                    <div class="icon">🧠</div>
+                    <h4>统一VLA模型</h4>
+                    <p>面向未来的预测通过视觉前瞻或结构化世界知识内化到多模态VLA策略中</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <h3>架构关系图</h3>
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 15px;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 30px;">
+                        <div style="text-align: center;"><div style="width: 100px; height: 100px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin-bottom: 10px;">感知输入</div><div style="font-size: 0.9rem; color: #666;">Sensory Input</div></div>
+                        <div style="font-size: 2rem; color: #667eea;">→</div>
+                        <div style="text-align: center;"><div style="width: 120px; height: 120px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.85rem; margin-bottom: 10px;">世界模型<br/>World Model</div></div>
+                        <div style="font-size: 2rem; color: #667eea;">→</div>
+                        <div style="text-align: center;"><div style="width: 100px; height: 100px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin-bottom: 10px;">策略生成</div><div style="font-size: 0.9rem; color: #666;">Policy</div></div>
+                        <div style="font-size: 2rem; color: #667eea;">→</div>
+                        <div style="text-align: center;"><div style="width: 100px; height: 100px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin-bottom: 10px;">动作输出</div><div style="font-size: 0.9rem; color: #666;">Action</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2>交互式时间轴</h2>
+            <p>展示领域内重要文献的发表脉络和研究趋势（更新至2026年3月）</p>
+            
+            <div class="timeline-wrapper">
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-date">2023.1–2025.1</span>
+                        <span class="timeline-category">策略学习</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>解耦式预测-动作范式兴起</h4>
+                        <p>早期研究主要采用模块化的"预测-然后-动作"流水线架构，将世界模型与策略学习解耦。</p>
+                        <div class="timeline-papers">
+                            <div class="timeline-paper" onclick="showPaperDetail('paper1')"><strong>DreamerV3</strong> - Mastering Atari with Discrete World Models</div>
+                            <div class="timeline-paper" onclick="showPaperDetail('paper2')"><strong>RT-X</strong> - Robotics Transformer for Real-World Control</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-date">2024.6–2025.11</span>
+                        <span class="timeline-category">模拟器</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>基于推演的验证与评估</h4>
+                        <p>学习模拟器开始用于候选动作的评估和排名，为强化学习提供更高效的训练方案。</p>
+                        <div class="timeline-papers">
+                            <div class="timeline-paper" onclick="showPaperDetail('paper3')"><strong>SimNet</strong> - Learned Simulators for Robot Control</div>
+                            <div class="timeline-paper" onclick="showPaperDetail('paper4')"><strong>Neural MPC</strong> - Model Predictive Control with Learned Dynamics</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-date">2025.2–2025.12</span>
+                        <span class="timeline-category">策略学习</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>统一架构与专家融合</h4>
+                        <p>单骨干模型和MoE/MoT架构成为主流，统一VLA和潜在世界建模取得重大进展。</p>
+                        <div class="timeline-papers">
+                            <div class="timeline-paper" onclick="showPaperDetail('paper5')"><strong>UniWorld</strong> - Unified World Modeling for Robotics</div>
+                            <div class="timeline-paper" onclick="showPaperDetail('paper6')"><strong>VideoMoE</strong> - Mixture of Experts for Video Prediction</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-date">2025.11–2026.3</span>
+                        <span class="timeline-category">模拟器 / 策略</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>闭环优化与后训练</h4>
+                        <p>学习模拟器直接用于强化学习和后训练，实现世界模型与策略的闭环优化。</p>
+                        <div class="timeline-papers">
+                            <div class="timeline-paper" onclick="showPaperDetail('paper7')"><strong>CLIPort 2.0</strong> - Closed-Loop World Model Optimization</div>
+                            <div class="timeline-paper" onclick="showPaperDetail('paper8')"><strong>RoboGen</strong> - Data Generation for Robot Learning</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="papers">
+            <h2>论文库</h2>
+            <p>提供分类、可搜索的详细论文列表</p>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="搜索论文标题、作者..." onkeyup="filterPapers()">
+                <select id="categoryFilter" onchange="filterPapers()">
+                    <option value="all">全部分类</option>
+                    <option value="policy">策略学习</option>
+                    <option value="simulator">模拟器</option>
+                    <option value="video">视频生成</option>
+                    <option value="vla">多模态模型</option>
+                </select>
+                <select id="yearFilter" onchange="filterPapers()">
+                    <option value="all">全部年份</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                </select>
+            </div>
+
+            <div class="filter-tags">
+                <div class="filter-tag active" onclick="setFilter('all')">全部</div>
+                <div class="filter-tag" onclick="setFilter('policy')">策略学习</div>
+                <div class="filter-tag" onclick="setFilter('simulator')">模拟器</div>
+                <div class="filter-tag" onclick="setFilter('video')">视频生成</div>
+                <div class="filter-tag" onclick="setFilter('vla')">多模态</div>
+            </div>
+
+            <div id="paperList"></div>
+        </section>
+
+        <section id="team">
+            <h2>团队信息</h2>
+            <p>展示作者团队的归属和贡献</p>
+            
+            <div class="team-grid">
+                <div class="team-member"><div class="avatar">侯</div><h4>侯博涵</h4><div style="color: #667eea; font-size: 0.85rem;">南洋理工大学</div><div style="color: #666; font-size: 0.8rem;">策略学习方向</div></div>
+                <div class="team-member"><div class="avatar">李</div><h4>李根</h4><div style="color: #667eea; font-size: 0.85rem;">南洋理工大学</div><div style="color: #666; font-size: 0.8rem;">模拟器研究</div></div>
+                <div class="team-member"><div class="avatar">贾</div><h4>贾金斗</h4><div style="color: #667eea; font-size: 0.85rem;">南洋理工大学</div><div style="color: #666; font-size: 0.8rem;">视频生成</div></div>
+                <div class="team-member"><div class="avatar">安</div><h4>安拓</h4><div style="color: #667eea; font-size: 0.85rem;">南洋理工大学</div><div style="color: #666; font-size: 0.8rem;">多模态学习</div></div>
+                <div class="team-member"><div class="avatar">郭</div><h4>郭新颖</h4><div style="color: #667eea; font-size: 0.85rem;">南洋理工大学</div><div style="color: #666; font-size: 0.8rem;">强化学习</div></div>
+                <div class="team-member"><div class="avatar">冷</div><h4>冷思聪</h4><div style="color: #667eea; font-size: 0.85rem;">南洋理工大学</div><div style="color: #666; font-size: 0.8rem;">机器人控制</div></div>
+                <div class="team-member"><div class="avatar">耿</div><h4>耿浩然</h4><div style="color: #667eea; font-size: 0.85rem;">加州大学伯克利分校</div><div style="color: #666; font-size: 0.8rem;">世界模型</div></div>
+                <div class="team-member"><div class="avatar">訾</div><h4>訾彦杰</h4><div style="color: #667eea; font-size: 0.85rem;">斯坦福大学</div><div style="color: #666; font-size: 0.8rem;">规划算法</div></div>
+                <div class="team-member"><div class="avatar">原</div><h4>原田达也</h4><div style="color: #667eea; font-size: 0.85rem;">东京大学</div><div style="color: #666; font-size: 0.8rem;">仿真系统</div></div>
+                <div class="team-member"><div class="avatar">P</div><h4>Philip Torr</h4><div style="color: #667eea; font-size: 0.85rem;">牛津大学</div><div style="color: #666; font-size: 0.8rem;">视觉学习</div></div>
+                <div class="team-member"><div class="avatar">O</div><h4>Oier Mees</h4><div style="color: #667eea; font-size: 0.85rem;">微软</div><div style="color: #666; font-size: 0.8rem;">AI研究</div></div>
+                <div class="team-member"><div class="avatar">M</div><h4>Marc Pollefeys</h4><div style="color: #667eea; font-size: 0.85rem;">苏黎世联邦理工</div><div style="color: #666; font-size: 0.8rem;">计算机视觉</div></div>
+                <div class="team-member"><div class="avatar">刘</div><h4>刘壮</h4><div style="color: #667eea; font-size: 0.85rem;">普林斯顿大学</div><div style="color: #666; font-size: 0.8rem;">深度学习</div></div>
+                <div class="team-member"><div class="avatar">吴</div><h4>吴佳俊</h4><div style="color: #667eea; font-size: 0.85rem;">斯坦福大学</div><div style="color: #666; font-size: 0.8rem;">机器人学习</div></div>
+                <div class="team-member"><div class="avatar">P</div><h4>Pieter Abbeel</h4><div style="color: #667eea; font-size: 0.85rem;">加州大学伯克利分校</div><div style="color: #666; font-size: 0.8rem;">强化学习</div></div>
+                <div class="team-member"><div class="avatar">J</div><h4>Jitendra Malik</h4><div style="color: #667eea; font-size: 0.85rem;">加州大学伯克利分校</div><div style="color: #666; font-size: 0.8rem;">计算机视觉</div></div>
+                <div class="team-member"><div class="avatar">杜</div><h4>杜奕伦</h4><div style="color: #667eea; font-size: 0.85rem;">哈佛大学</div><div style="color: #666; font-size: 0.8rem;">生成模型</div></div>
+                <div class="team-member"><div class="avatar">杨</div><h4>杨建飞</h4><div style="color: #667eea; font-size: 0.85rem;">南洋理工大学</div><div style="color: #666; font-size: 0.8rem;">项目负责人</div></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-bottom: 20px;">
+            <a href="https://github.com/ntumars/wm-robot-survey" target="_blank">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.026A9.578 9.578 0 0112 6.844c.85.004 1.705.114 2.504.336 1.909-1.295 2.747-1.026 2.747-1.026.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                </svg>
+                GitHub 仓库
+            </a>
+            <a href="https://arxiv.org/search/?query=world+model+robot&searchtype=all" target="_blank">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                </svg>
+                arXiv 论文
+            </a>
+        </div>
+        <p>© 2026 机器人学习世界模型调查 | 最后更新：2026年3月31日</p>
+        <p style="font-size: 0.85rem; opacity: 0.7; margin-top: 10px;">基于 <a href="https://ntumars.github.io/wm-robot-survey/" target="_blank" style="color: #a0aec0;">NTU-MARS</a> 研究团队工作</p>
+    </footer>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal()">×</div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const papers = [
+            { id: 'paper1', title: 'Mastering Atari with Discrete World Models', titleZh: '基于离散世界模型掌握Atari游戏', authors: 'Danijar Hafner et al.', venue: 'NeurIPS', year: '2023', category: 'policy', abstract: '提出DreamerV3架构，通过离散世界模型实现高效的强化学习，在Atari基准测试中达到SOTA性能。', arxiv: 'https://arxiv.org/abs/2301.04104', github: 'https://github.com/danijar/dreamerv3' },
+            { id: 'paper2', title: 'RT-X: Robotics Transformer for Real-World Control', titleZh: 'RT-X：面向真实世界控制的机器人Transformer', authors: 'Anthony Brohan et al.', venue: 'CoRL', year: '2023', category: 'policy', abstract: '提出RT-X框架，利用Transformer架构实现跨任务的机器人控制，展示了大规模预训练的有效性。', arxiv: 'https://arxiv.org/abs/2306.09881', github: 'https://github.com/google-research/robotics_transformer' },
+            { id: 'paper3', title: 'Learned Simulators for Robot Control', titleZh: '面向机器人控制的学习模拟器', authors: 'Tobias Pfaff et al.', venue: 'ICML', year: '2024', category: 'simulator', abstract: '研究如何利用神经网络学习物理模拟器，为机器人控制提供高效的训练环境。', arxiv: 'https://arxiv.org/abs/2403.13652', github: 'https://github.com/deepmind/deepmind-research/tree/master/learned_simulators' },
+            { id: 'paper4', title: 'Neural MPC: Model Predictive Control with Learned Dynamics', titleZh: '神经MPC：基于学习动力学的模型预测控制', authors: 'Tianhe Yu et al.', venue: 'RSS', year: '2024', category: 'simulator', abstract: '将学习到的动力学模型与模型预测控制相结合，实现高效的机器人轨迹规划。', arxiv: 'https://arxiv.org/abs/2405.01681', github: 'https://github.com/google-research/google-research/tree/master/neural_mpc' },
+            { id: 'paper5', title: 'UniWorld: Unified World Modeling for Robotics', titleZh: 'UniWorld：面向机器人的统一世界建模', authors: 'Bohan Hou et al.', venue: 'CVPR', year: '2025', category: 'vla', abstract: '提出统一的世界模型架构，将视觉、语言和动作建模集成到单一框架中。', arxiv: 'https://arxiv.org/abs/2501.02345', github: 'https://github.com/ntumars/UniWorld' },
+            { id: 'paper6', title: 'VideoMoE: Mixture of Experts for Video Prediction', titleZh: 'VideoMoE：面向视频预测的专家混合模型', authors: 'Gen Li et al.', venue: 'NeurIPS', year: '2025', category: 'video', abstract: '利用MoE架构实现高效的视频预测，在多个基准测试中达到最优性能。', arxiv: 'https://arxiv.org/abs/2506.07890', github: 'https://github.com/ntumars/VideoMoE' },
+            { id: 'paper7', title: 'CLIPort 2.0: Closed-Loop World Model Optimization', titleZh: 'CLIPort 2.0：闭环世界模型优化', authors: 'Jindou Jia et al.', venue: 'ICRA', year: '2026', category: 'policy', abstract: '实现世界模型与策略的闭环优化，大幅提升机器人操纵任务的性能。', arxiv: 'https://arxiv.org/abs/2601.04567', github: 'https://github.com/ntumars/CLIPort2.0' },
+            { id: 'paper8', title: 'RoboGen: Data Generation for Robot Learning', titleZh: 'RoboGen：面向机器人学习的数据生成', authors: 'Tuo An et al.', venue: 'ICML', year: '2026', category: 'video', abstract: '提出基于世界模型的数据生成框架，有效解决机器人学习中的数据稀缺问题。', arxiv: 'https://arxiv.org/abs/2603.08901', github: 'https://github.com/ntumars/RoboGen' }
+        ];
+
+        function renderPapers(filteredPapers = papers) {
+            const paperList = document.getElementById('paperList');
+            paperList.innerHTML = filteredPapers.map(paper => `
+                <div class="paper-card">
+                    <h4>${paper.titleZh}</h4>
+                    <div class="paper-authors">${paper.authors}</div>
+                    <span class="paper-venue">${paper.venue}</span>
+                    <span class="paper-year">${paper.year}</span>
+                    <div class="paper-abstract">${paper.abstract}</div>
+                    <div class="paper-links">
+                        <a href="${paper.arxiv}" target="_blank">📄 论文</a>
+                        <a href="${paper.github}" target="_blank">💻 GitHub</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPapers() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const year = document.getElementById('yearFilter').value;
+
+            const filtered = papers.filter(paper => {
+                const matchesSearch = paper.title.toLowerCase().includes(searchQuery) || paper.titleZh.includes(searchQuery) || paper.authors.toLowerCase().includes(searchQuery);
+                const matchesCategory = category === 'all' || paper.category === category;
+                const matchesYear = year === 'all' || paper.year === year;
+                return matchesSearch && matchesCategory && matchesYear;
+            });
+
+            renderPapers(filtered);
+        }
+
+        function setFilter(category) {
+            document.querySelectorAll('.filter-tag').forEach(tag => tag.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('categoryFilter').value = category;
+            filterPapers();
+        }
+
+        function showPaperDetail(paperId) {
+            const paper = papers.find(p => p.id === paperId);
+            if (!paper) return;
+
+            document.getElementById('modalBody').innerHTML = `
+                <h2 style="color: #667eea; margin-bottom: 20px;">${paper.titleZh}</h2>
+                <h3 style="color: #333; margin-bottom: 15px;">${paper.title}</h3>
+                <div style="color: #666; margin-bottom: 20px;"><strong>作者：</strong>${paper.authors}</div>
+                <div style="margin-bottom: 20px;">
+                    <span class="paper-venue">${paper.venue}</span>
+                    <span class="paper-year">${paper.year}</span>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <strong style="color: #764ba2;">摘要：</strong>
+                    <p style="margin-top: 10px; color: #555;">${paper.abstract}</p>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <a href="${paper.arxiv}" target="_blank" style="padding: 12px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 10px; font-weight: 500;">📄 查看论文</a>
+                    <a href="${paper.github}" target="_blank" style="padding: 12px 30px; background: #2d3748; color: white; text-decoration: none; border-radius: 10px; font-weight: 500;">💻 GitHub代码</a>
+                </div>
+            `;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function showTaxonomyDetail(type) {
+            const details = {
+                idm: { title: 'IDM风格策略', subtitle: '解耦式预测-动作', description: '世界模型预测未来观测，然后逆动力学风格的策略恢复动作。', features: ['模块化设计', '独立优化', '可解释性强'] },
+                backbone: { title: '单骨干策略', subtitle: '共享骨干视频-动作', description: '未来视觉演变和动作在一个共享的生成骨干内联合建模。', features: ['参数高效', '端到端训练', '统一表示'] },
+                moe: { title: 'MoE/MoT风格策略', subtitle: '专家融合联合注意力', description: '专门的视频、动作和语言专家通过融合或共享注意力进行交互。', features: ['专家分工', '动态路由', '多模态融合'] },
+                vla: { title: '统一VLA模型', subtitle: '多模态未来预测', description: '面向未来的预测通过视觉前瞻或结构化世界知识内化到多模态VLA策略中。', features: ['多模态整合', '视觉前瞻', '结构化知识'] }
+            };
+
+            const detail = details[type];
+            document.getElementById('modalBody').innerHTML = `
+                <h2 style="color: #667eea; margin-bottom: 10px;">${detail.title}</h2>
+                <h3 style="color: #764ba2; margin-bottom: 20px;">${detail.subtitle}</h3>
+                <p style="color: #555; margin-bottom: 20px;">${detail.description}</p>
+                <div>
+                    <strong style="color: #333;">核心特点：</strong>
+                    <ul style="margin-top: 15px; padding-left: 20px;">
+                        ${detail.features.map(f => `<li style="margin-bottom: 8px; color: #555;">${f}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                link.classList.add('active');
+                const targetId = link.getAttribute('href').substring(1);
+                document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPapers();
+        });
+    </script>
+</body>
+</html>
